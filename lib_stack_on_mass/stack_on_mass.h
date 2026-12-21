@@ -1,3 +1,9 @@
+// Copyright 2024 Roman Malakhov
+
+#ifndef LIB_STACK_ON_MASS_STACK_ON_MASS_H_
+#define LIB_STACK_ON_MASS_STACK_ON_MASS_H_
+
+#include <cstddef>
 #include <stdexcept>
 
 template <class T>
@@ -8,10 +14,12 @@ class StackOnMass {
   size_t _size;
 
  public:
-  StackOnMass(size_t);
+  explicit StackOnMass(size_t);
   StackOnMass(const StackOnMass&);
   ~StackOnMass() { delete[] _data; }
-  inline bool is_full() const noexcept { return _top == (_size - 1); }
+  inline bool is_full() const noexcept {
+    return _top == static_cast<int>(_size) - 1;
+  }
   inline bool is_empty() const noexcept { return _top == -1; }
   inline T show_last() const noexcept { return _data[_top]; }
 
@@ -27,7 +35,7 @@ StackOnMass<T>::StackOnMass(size_t size) : _top(-1), _size(size) {
 template <class T>
 StackOnMass<T>::StackOnMass(const StackOnMass& other) {
   _data = new T[other._size];
-  for (size_t i = 0; i <= top; i++) _data[i] = other._data[i];
+  for (int i = 0; i <= other._top; i++) _data[i] = other._data[i];
   _top = other._top;
   _size = other._size;
 }
@@ -46,3 +54,5 @@ void StackOnMass<T>::push(T val) {
   _top++;
   _data[_top] = val;
 }
+
+#endif  // LIB_STACK_ON_MASS_STACK_ON_MASS_H_

@@ -1,4 +1,8 @@
-#pragma once
+// Copyright 2024 Roman Malakhov
+
+#ifndef LIB_QUEUE_QUEUE_H_
+#define LIB_QUEUE_QUEUE_H_
+
 #include <cstddef>
 #include <stdexcept>
 
@@ -81,3 +85,5 @@ void QueueOnMass<T>::push(T val) {
   _data[(_head + _count) % _size] = val;
   _count++;
 }
+
+#endif  // LIB_QUEUE_QUEUE_H_

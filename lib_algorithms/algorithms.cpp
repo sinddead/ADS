@@ -1,8 +1,9 @@
-// Copyright 2024 Marina Usova
+// Copyright 2024 Roman Malakhov
 
 #include "../lib_algorithms/algorithms.h"
 
 #include <stdexcept>
+#include <string>
 
 #include "../lib_stack_on_mass/stack_on_mass.h"
 
@@ -32,8 +33,9 @@ bool check_brackets(std::string expressions) {
           flag = false;
         }
         stack.push(expressions[i]);
-      } else
+      } else {
         flag = false;
+      }
     }
   }
   if (!stack.is_empty()) flag = false;
