@@ -17,6 +17,10 @@ add_subdirectory(lib_queue)
 
 add_subdirectory(lib_dsu)
 
+add_subdirectory(lib_list)
+
+add_subdirectory(lib_dlinkedlist)
+
 add_subdirectory(lib_multistack)								      # и для создания исполняемого 
 
 add_subdirectory(lib_algorithms)    # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_easy_example
