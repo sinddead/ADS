@@ -1,1 +1,7 @@
+.vs/
 build/
+out/
+CMakeSettings.json
+x64
+x86
+packages/

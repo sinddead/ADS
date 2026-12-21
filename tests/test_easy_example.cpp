@@ -1,7 +1,8 @@
-// Copyright 2024 Marina Usova
+// Copyright 2026 Roman Malakhov
 
 #include <gtest/gtest.h>
-#include "../lib_easy_example/easy_example.h"
+#include "../lib_algorithms/algorithms.h"
+#include "../lib_multistack/multistack.h"
 
 #define EPSILON 0.000001
 
@@ -47,4 +48,29 @@ TEST(TestEasyExampleLib, throw_when_try_div_by_zero) {
 
   // Act & Assert
   ASSERT_ANY_THROW(division(x, y));
+}
+
+
+TEST(TestBracketsAlgorithm, test2) {
+    std::string s("({[)})");
+    EXPECT_EQ(false, check_brackets(s));
+}
+
+TEST(TestBracketsAlgorithm, test3) {
+    std::string s("({[]})}");
+    EXPECT_EQ(false, check_brackets(s));
+}
+
+TEST(TestBracketsAlgorithm, test4) {
+    std::string s("({[]})(");
+    EXPECT_EQ(false, check_brackets(s));
+}
+
+TEST(TestBracketsAlgorithm, test5) {
+    std::string s("((){[]})");
+    EXPECT_EQ(true, check_brackets(s));
+}
+
+TEST(TestMultistack, TestDefaultInitWorks) {
+    Multistack<int> m(3,14);
 }
