@@ -4,6 +4,4 @@
 
 #include "../lib_dsu/lib_dsu.h"
 
-TEST(TestDsu, dsucreates) { 
-EXPECT_NO_THROW(DSU q(10));
-}
+TEST(TestDsu, dsucreates) { EXPECT_NO_THROW(DSU q(10)); }

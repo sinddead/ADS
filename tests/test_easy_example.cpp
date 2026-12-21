@@ -1,6 +1,7 @@
 // Copyright 2026 Roman Malakhov
 
 #include <gtest/gtest.h>
+
 #include "../lib_algorithms/algorithms.h"
 #include "../lib_multistack/multistack.h"
 
@@ -16,29 +17,29 @@ TEST(TestEasyExampleLib, can_div) {
 }
 
 TEST(TestEasyExampleLib, can_div_correctly) {
-    // Arrange
-    int x = 6;
-    int y = 2;
+  // Arrange
+  int x = 6;
+  int y = 2;
 
-    // Act
-    int actual_result = division(x, y);
+  // Act
+  int actual_result = division(x, y);
 
-    // Assert
-    int expected_result = 3;
-    EXPECT_EQ(expected_result, actual_result);
+  // Assert
+  int expected_result = 3;
+  EXPECT_EQ(expected_result, actual_result);
 }
 
 TEST(TestEasyExampleLib, can_div_correctly_with_remainder) {
-    // Arrange
-    int x = 5;
-    int y = 4;
+  // Arrange
+  int x = 5;
+  int y = 4;
 
-    // Act
-    float actual_result = division(x, y);
+  // Act
+  float actual_result = division(x, y);
 
-    // Assert
-    float expected_result = 1.25;
-    EXPECT_NEAR(expected_result, actual_result, EPSILON);
+  // Assert
+  float expected_result = 1.25;
+  EXPECT_NEAR(expected_result, actual_result, EPSILON);
 }
 
 TEST(TestEasyExampleLib, throw_when_try_div_by_zero) {
@@ -50,27 +51,24 @@ TEST(TestEasyExampleLib, throw_when_try_div_by_zero) {
   ASSERT_ANY_THROW(division(x, y));
 }
 
-
 TEST(TestBracketsAlgorithm, test2) {
-    std::string s("({[)})");
-    EXPECT_EQ(false, check_brackets(s));
+  std::string s("({[)})");
+  EXPECT_EQ(false, check_brackets(s));
 }
 
 TEST(TestBracketsAlgorithm, test3) {
-    std::string s("({[]})}");
-    EXPECT_EQ(false, check_brackets(s));
+  std::string s("({[]})}");
+  EXPECT_EQ(false, check_brackets(s));
 }
 
 TEST(TestBracketsAlgorithm, test4) {
-    std::string s("({[]})(");
-    EXPECT_EQ(false, check_brackets(s));
+  std::string s("({[]})(");
+  EXPECT_EQ(false, check_brackets(s));
 }
 
 TEST(TestBracketsAlgorithm, test5) {
-    std::string s("((){[]})");
-    EXPECT_EQ(true, check_brackets(s));
+  std::string s("((){[]})");
+  EXPECT_EQ(true, check_brackets(s));
 }
 
-TEST(TestMultistack, TestDefaultInitWorks) {
-    Multistack<int> m(3,14);
-}
+TEST(TestMultistack, TestDefaultInitWorks) { Multistack<int> m(3, 14); }
