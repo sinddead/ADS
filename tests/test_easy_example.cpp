@@ -2,6 +2,8 @@
 
 #include <gtest/gtest.h>
 
+#include <string>
+
 #include "../lib_algorithms/algorithms.h"
 #include "../lib_multistack/multistack.h"
 
