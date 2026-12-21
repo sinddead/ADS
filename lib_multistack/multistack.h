@@ -28,6 +28,7 @@ class Multistack {
   }
   inline bool is_full() const noexcept { return _count_elems == _size; }
   inline bool is_empty() const noexcept { return _count_elems == 0; }
+  Multistack& operator=(const Multistack&) = delete;
 
   T pop(size_t);
   void push(T, size_t);
@@ -35,6 +36,8 @@ class Multistack {
 
 template <class T>
 Multistack<T>::Multistack(size_t amount, size_t size) {
+  if (amount == 0 || size < amount)
+    throw std::out_of_range("Impossible amount/size");
   _data = new T[size];
   _size = size;
   _amount_stacks = amount;

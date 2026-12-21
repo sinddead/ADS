@@ -20,10 +20,19 @@ DSU::~DSU() {
 void DSU::join(size_t first, size_t second) {
   if (first > _size || second > _size || first == 0 || second == 0)
     throw std::out_of_range("Your number is bigger than size");
-  size_t highest_rank = (_rank[first - 1] > _rank[second - 1]) ? first : second;
-  size_t lowest_rank = (_rank[first - 1] < _rank[second - 1]) ? first : second;
-  if (_rank[first - 1] == _rank[second - 1]) _rank[highest_rank - 1]++;
-  _parent[lowest_rank - 1] = _parent[highest_rank - 1];
+  size_t first_root = find(first);
+  size_t second_root = find(second);
+
+  if (first_root == second_root) return;
+
+  if (_rank[first_root] < _rank[second_root]) {
+    _parent[first_root] = second_root;
+  } else if (_rank[first_root] > _rank[second_root]) {
+    _parent[second_root] = first_root;
+  } else {
+    _parent[second_root] = first_root;
+    _rank[first_root]++;
+  }
 }
 
 size_t DSU::find(size_t num) {

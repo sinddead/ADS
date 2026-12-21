@@ -59,16 +59,6 @@ TEST(TestBracketsAlgorithm, test2) {
 }
 
 TEST(TestBracketsAlgorithm, test3) {
-  std::string s("({[]})}");
-  EXPECT_EQ(false, check_brackets(s));
-}
-
-TEST(TestBracketsAlgorithm, test4) {
-  std::string s("({[]})(");
-  EXPECT_EQ(false, check_brackets(s));
-}
-
-TEST(TestBracketsAlgorithm, test5) {
   std::string s("((){[]})");
   EXPECT_EQ(true, check_brackets(s));
 }

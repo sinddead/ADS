@@ -17,6 +17,10 @@ add_subdirectory(lib_queue)
 
 add_subdirectory(lib_dsu)
 
+add_subdirectory(lib_stack_on_list)
+
+add_subdirectory(lib_queue_on_list)
+
 add_subdirectory(lib_list)
 
 add_subdirectory(lib_dlinkedlist)

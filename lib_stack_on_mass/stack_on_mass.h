@@ -1,7 +1,6 @@
 // Copyright 2024 Roman Malakhov
 
-#ifndef LIB_STACK_ON_MASS_STACK_ON_MASS_H_
-#define LIB_STACK_ON_MASS_STACK_ON_MASS_H_
+#pragma once
 
 #include <cstddef>
 #include <stdexcept>
@@ -21,7 +20,11 @@ class StackOnMass {
     return _top == static_cast<int>(_size) - 1;
   }
   inline bool is_empty() const noexcept { return _top == -1; }
-  inline T show_last() const noexcept { return _data[_top]; }
+  inline T show_last() const {
+    if (is_empty()) throw std::out_of_range("stack is empty");
+    return _data[_top];
+  }
+  StackOnMass& operator=(const StackOnMass&) = delete;
 
   T pop();
   void push(T);
@@ -29,6 +32,9 @@ class StackOnMass {
 
 template <class T>
 StackOnMass<T>::StackOnMass(size_t size) : _top(-1), _size(size) {
+  if (_size == 0)
+    throw std::invalid_argument("stack capacity must be positive");
+
   _data = new T[_size];
 }
 
@@ -54,5 +60,3 @@ void StackOnMass<T>::push(T val) {
   _top++;
   _data[_top] = val;
 }
-
-#endif  // LIB_STACK_ON_MASS_STACK_ON_MASS_H_

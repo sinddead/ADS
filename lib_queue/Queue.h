@@ -1,7 +1,6 @@
 // Copyright 2024 Roman Malakhov
 
-#ifndef LIB_QUEUE_QUEUE_H_
-#define LIB_QUEUE_QUEUE_H_
+#pragma once
 
 #include <cstddef>
 #include <stdexcept>
@@ -33,6 +32,9 @@ class QueueOnMass {
 
 template <class T>
 QueueOnMass<T>::QueueOnMass(size_t size) : _head(0), _count(0), _size(size) {
+  if (_size == 0)
+    throw std::invalid_argument("queue capacity must be positive");
+
   _data = new T[_size];
 }
 
@@ -85,5 +87,3 @@ void QueueOnMass<T>::push(T val) {
   _data[(_head + _count) % _size] = val;
   _count++;
 }
-
-#endif  // LIB_QUEUE_QUEUE_H_
